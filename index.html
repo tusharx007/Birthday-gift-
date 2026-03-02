@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sunanda ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Playfair Display',serif;
+height:100vh;
+overflow:hidden;
+color:white;
+background:linear-gradient(-45deg,#1a0010,#33001a,#000000,#2a0015);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Spark particles */
+.spark{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:0.7;
+animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* Screens */
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+.active{display:flex;}
+
+/* Countdown */
+#countdown{
+font-size:110px;
+animation:pulse 1s infinite;
+}
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.4);}
+100%{transform:scale(1);}
+}
+
+/* Birthday */
+h1{
+font-size:50px;
+animation:fadeUp 2s ease forwards;
+}
+
+/* Gift Box */
+.gift-box{
+width:120px;
+height:120px;
+background:#ff0055;
+position:relative;
+cursor:pointer;
+border-radius:15px;
+box-shadow:0 0 30px rgba(255,0,100,0.6);
+animation:float 2s infinite ease-in-out;
+}
+.lid{
+width:130px;
+height:40px;
+background:#ff3377;
+position:absolute;
+top:-35px;
+left:-5px;
+border-radius:10px;
+transition:transform 1s ease;
+}
+.open .lid{
+transform:translateY(-120px) rotate(-20deg);
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+/* Glass Card */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+width:80%;
+max-width:750px;
+box-shadow:0 0 50px rgba(255,0,120,0.4);
+animation:fadeUp 1.5s ease forwards;
+}
+
+.message{
+font-size:26px;
+min-height:80px;
+margin-bottom:20px;
+transition:opacity 1s ease;
+}
+
+/* Image */
+img{
+width:230px;
+border-radius:25px;
+box-shadow:0 0 35px rgba(255,0,120,0.8);
+margin-top:15px;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+color:#ff4d88;
+animation:rise 7s linear infinite;
+text-shadow:0 0 15px #ff99bb;
+}
+@keyframes rise{
+0%{transform:translateY(100vh);opacity:0;}
+30%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Fade */
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(50px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<!-- Countdown -->
+<div id="s1" class="screen active">
+<div id="countdown">3</div>
+</div>
+
+<!-- Birthday -->
+<div id="s2" class="screen">
+<h1>Happy Birthday Sunanda ❤️</h1>
+</div>
+
+<!-- Gift -->
+<div id="s3" class="screen">
+<div class="gift-box" onclick="openGift(this)">
+<div class="lid"></div>
+</div>
+<p style="margin-top:20px;">Tap to open your surprise</p>
+</div>
+
+<!-- Messages -->
+<div id="s4" class="screen">
+<div class="card">
+<div id="text" class="message"></div>
+<img src="sunanda.jpg" alt="Sunanda">
+</div>
+</div>
+
+<!-- Final Screen -->
+<div id="s5" class="screen">
+<h1 style="font-size:55px;">
+Forever starts with you, Sunanda ❤️
+</h1>
+</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+document.body.addEventListener("click",()=>{music.play();},{once:true});
+
+/* Spark background */
+for(let i=0;i<80;i++){
+const spark=document.createElement("div");
+spark.className="spark";
+spark.style.left=Math.random()*100+"vw";
+spark.style.top=Math.random()*100+"vh";
+spark.style.animationDuration=Math.random()*3+2+"s";
+document.body.appendChild(spark);
+}
+
+/* Countdown */
+let count=3;
+const cd=document.getElementById("countdown");
+let timer=setInterval(()=>{
+count--;
+cd.innerText=count;
+if(count===0){
+clearInterval(timer);
+switchScreen("s1","s2");
+setTimeout(()=>switchScreen("s2","s3"),3500);
+}
+},1000);
+
+function switchScreen(hide,show){
+document.getElementById(hide).classList.remove("active");
+document.getElementById(show).classList.add("active");
+}
+
+/* Gift */
+function openGift(box){
+box.classList.add("open");
+setTimeout(()=>{
+switchScreen("s3","s4");
+showMessages();
+},1200);
+}
+
+/* Romantic Messages */
+const messages=[
+"If you’re watching this… it means you matter more than you think.",
+"Somewhere between small talks and silent smiles… you became my favorite person.",
+"You don’t even try… and still you’re the most beautiful part of my world.",
+"The way you look at me… feels like home.",
+"My Tulip… you didn’t just bloom in my life — you changed its season.",
+"On your birthday… I celebrate the world for giving me you.",
+"If I had to choose again… in every lifetime… I would still choose you."
+];
+
+let index=0;
+const textBox=document.getElementById("text");
+
+function showMessages(){
+if(index<messages.length){
+textBox.style.opacity=0;
+setTimeout(()=>{
+textBox.innerText=messages[index];
+textBox.style.opacity=1;
+index++;
+setTimeout(showMessages,4500);
+},800);
+} else {
+setTimeout(()=>{
+switchScreen("s4","s5");
+},2000);
+}
+}
+
+/* Floating hearts */
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerText="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),7000);
+},400);
+
+</script>
+</body>
+</html>
